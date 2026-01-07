@@ -1,0 +1,19 @@
+{
+  "name": "pump-creator-fees-collector",
+  "version": "1.0.0",
+  "description": "Script to collect creator fees from Pump.fun",
+  "main": "collectFees.js",
+  "scripts": {
+    "start": "node collectFees.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@pump-fun/pump-sdk": "^1.24.0",
+    "@solana/web3.js": "^1.98.4",
+    "bs58": "^6.0.0",
+    "dotenv": "^17.2.3"
+  }
+}

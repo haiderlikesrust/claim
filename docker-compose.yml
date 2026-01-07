@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  fee-collector:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pump-fee-collector
+    restart: unless-stopped
+    environment:
+      - PRIVATE_KEY=${PRIVATE_KEY}
+      - RPC_URL=${RPC_URL:-https://api.mainnet-beta.solana.com}
+    env_file:
+      - .env
+    # Keep container running
+    stdin_open: true
+    tty: true
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
